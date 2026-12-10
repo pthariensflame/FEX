@@ -320,6 +320,22 @@ DEF_OP(VSha256U1) {
   }
 }
 
+DEF_OP(VSha512H) {
+  // TODO
+}
+
+DEF_OP(VSha512H2) {
+  // TODO
+}
+
+DEF_OP(VSha512U0) {
+  // TODO
+}
+
+DEF_OP(VSha512U1) {
+  // TODO
+}
+
 DEF_OP(PCLMUL) {
   const auto Op = IROp->C<IR::IROp_PCLMUL>();
   const auto OpSize = IROp->Size;
