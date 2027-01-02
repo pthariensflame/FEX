@@ -331,6 +331,7 @@ public:
     FEATURE_CMPCCXADD = (1ULL << 31),
     FEATURE_RAO_INT = (1ULL << 32),
     FEATURE_BMI3 = (1ULL << 33),
+    FEATURE_MOVRS = (1ULL << 34),
   };
 
   bool Requires3DNow() const {
@@ -434,6 +435,9 @@ public:
   }
   bool RequiresBMI3() const {
     return BaseConfig.OptionHostFeatures & HostFeatures::FEATURE_BMI3;
+  }
+  bool RequiresMOVRS() const {
+    return BaseConfig.OptionHostFeatures & HostFeatures::FEATURE_MOVRS;
   }
 
 private:
@@ -671,6 +675,9 @@ public:
   }
   bool RequiresBMI3() const {
     return Config.RequiresBMI3();
+  }
+  bool RequiresMOVRS() const {
+    return Config.RequiresMOVRS();
   }
 
 private:

@@ -54,6 +54,7 @@ public:
   bool Feat_cmpccxadd {};
   bool Feat_rao_int {};
   bool Feat_bmi3 {};
+  bool Feat_movrs {};
 
 private:
   void GetFeatures() {
@@ -101,6 +102,7 @@ private:
         Feat_avx_vnni_int16 = Feat_avx && (data_7_1.edx & (1U << 10));
         Feat_rao_int = data_7_1.eax & (1U << 3);
         Feat_bmi3 = data_7_1.ecx & (1U << 13);
+        Feat_movrs = data_7_1.eax & (1U << 31);
       }
     }
 

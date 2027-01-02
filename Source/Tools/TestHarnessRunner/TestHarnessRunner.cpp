@@ -257,6 +257,7 @@ int main(int argc, char** argv, char** const envp) {
   const bool SupportsCMPCCXADD = Feature.Feat_cmpccxadd;
   const bool SupportsRAOInt = Feature.Feat_rao_int;
   const bool SupportsBMI3 = Feature.Feat_bmi3;
+  const bool SupportsMOVRS = Feature.Feat_movrs;
 
   TestUnsupported |=
     (!Supports3DNow && Loader.Requires3DNow()) || (!SupportsSSE4A && Loader.RequiresSSE4A()) || (!SupportsBMI1 && Loader.RequiresBMI1()) ||
@@ -275,6 +276,7 @@ int main(int argc, char** argv, char** const envp) {
   TestUnsupported |= !SupportsCMPCCXADD && Loader.RequiresCMPCCXADD();
   TestUnsupported |= !SupportsRAOInt && Loader.RequiresRAOInt();
   TestUnsupported |= !SupportsBMI3 && Loader.RequiresBMI3();
+  TestUnsupported |= !SupportsMOVRS && Loader.RequiresMOVRS();
 
 #ifdef _WIN32
   TestUnsupported |= Loader.RequiresLinux();

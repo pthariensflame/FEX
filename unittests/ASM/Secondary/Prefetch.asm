@@ -20,6 +20,8 @@
   prefetch t1, %2
   db %1
   prefetch t2, %2
+  db %1
+  prefetch rst2, %2
 %endmacro
 
 ; Arg 1 = modrm encoding
@@ -58,6 +60,7 @@ prefetch nta, rax
 prefetch t0, rax
 prefetch t1, rax
 prefetch t2, rax
+prefetch rst2, rax
 
 prefetch_pre 0x66, rax
 prefetch_pre 0x66, rax
