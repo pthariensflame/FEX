@@ -505,6 +505,8 @@ enum class Prefetch : uint32_t {
   PLDL2STRM = 0b00011,
   PLDL3KEEP = 0b00100,
   PLDL3STRM = 0b00101,
+  PLDSLCKEEP = 0b00110,
+  PLDSLCSTRM = 0b00111,
 
   // Preload instructions
   PLIL1KEEP = 0b01000,
@@ -513,6 +515,8 @@ enum class Prefetch : uint32_t {
   PLIL2STRM = 0b01011,
   PLIL3KEEP = 0b01100,
   PLIL3STRM = 0b01101,
+  PLISLCKEEP = 0b01110,
+  PLISLCSTRM = 0b01111,
 
   // Preload for store
   PSTL1KEEP = 0b10000,
@@ -521,6 +525,11 @@ enum class Prefetch : uint32_t {
   PSTL2STRM = 0b10011,
   PSTL3KEEP = 0b10100,
   PSTL3STRM = 0b10101,
+  PSTSLCKEEP = 0b10110,
+  PSTSLCSTRM = 0b10111,
+
+  // Preload with intent to read a concurrently updated location
+  IR = 11000,
 };
 
 // This `PredicatePattern` enun is used for some SVE instructions.
