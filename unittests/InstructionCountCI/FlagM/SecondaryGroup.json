@@ -2000,10 +2000,17 @@
         "prfm pldl3keep, [x4]"
       ]
     },
-    "db 0x0f, 0x18, 0x20": {
+    "prefetchrst2 [rax]": {
       "ExpectedInstructionCount": 0,
       "Comment": [
-        "GROUP16 0x0F 0x18 /4",
+        "GROUP16 0x0F 0x18 /4"
+      ],
+      "ExpectedArm64ASM": []
+    },
+    "db 0x0f, 0x18, 0x28": {
+      "ExpectedInstructionCount": 0,
+      "Comment": [
+        "GROUP16 0x0F 0x18 /5",
         "nop dword [rax]",
         "NOP implementation"
       ],
