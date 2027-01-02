@@ -72,6 +72,10 @@ constexpr DispatchTableEntry OpDispatch_H0F38Table[] = {
   {OPD(PF_38_66, 0x40), 1, &OpDispatchBuilder::Bind<&OpDispatchBuilder::VectorALUOp, IR::OP_VMUL, OpSize::i32Bit>},
   {OPD(PF_38_66, 0x41), 1, &OpDispatchBuilder::PHMINPOSUWOp},
 
+  {OPD(PF_38_NONE, 0x8A), 1, &OpDispatchBuilder::Bind<&OpDispatchBuilder::MOVRSOp, OpSize::i8Bit>},
+  {OPD(PF_38_NONE, 0x8B), 1, &OpDispatchBuilder::Bind<&OpDispatchBuilder::MOVRSOp, OpSize::i32Bit>},
+  {OPD(PF_38_66, 0x8B), 1, &OpDispatchBuilder::Bind<&OpDispatchBuilder::MOVRSOp, OpSize::i16Bit>},
+
   {OPD(PF_38_NONE, 0xC8), 1, &OpDispatchBuilder::SHA1NEXTEOp},
   {OPD(PF_38_NONE, 0xC9), 1, &OpDispatchBuilder::SHA1MSG1Op},
   {OPD(PF_38_NONE, 0xCA), 1, &OpDispatchBuilder::SHA1MSG2Op},

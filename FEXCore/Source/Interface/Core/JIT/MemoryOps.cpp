@@ -2485,30 +2485,11 @@ DEF_OP(Prefetch) {
 
   size_t LUT = (Op->Stream ? 1 : 0) | ((Op->CacheLevel - 1) << 1) | (Op->ForStore ? 1U << 3 : 0);
 
-  constexpr static std::array<ARMEmitter::Prefetch, 14> PrefetchType = {
-    ARMEmitter::Prefetch::PLDL1KEEP,
-    ARMEmitter::Prefetch::PLDL1STRM,
-
-    ARMEmitter::Prefetch::PLDL2KEEP,
-    ARMEmitter::Prefetch::PLDL2STRM,
-
-    ARMEmitter::Prefetch::PLDL3KEEP,
-    ARMEmitter::Prefetch::PLDL3STRM,
-
-    // Gap of two.
-    // 0b0'11'0
-    ARMEmitter::Prefetch::PLDL1STRM,
-    // 0b0'11'1
-    ARMEmitter::Prefetch::PLDL1STRM,
-
-    ARMEmitter::Prefetch::PSTL1KEEP,
-    ARMEmitter::Prefetch::PSTL1STRM,
-
-    ARMEmitter::Prefetch::PSTL2KEEP,
-    ARMEmitter::Prefetch::PSTL2STRM,
-
-    ARMEmitter::Prefetch::PSTL3KEEP,
-    ARMEmitter::Prefetch::PSTL3STRM,
+  constexpr static std::array<ARMEmitter::Prefetch, 16> PrefetchType = {
+    ARMEmitter::Prefetch::PLDL1KEEP, ARMEmitter::Prefetch::PLDL1STRM, ARMEmitter::Prefetch::PLDL2KEEP,  ARMEmitter::Prefetch::PLDL2STRM,
+    ARMEmitter::Prefetch::PLDL3KEEP, ARMEmitter::Prefetch::PLDL3STRM, ARMEmitter::Prefetch::PLDSLCKEEP, ARMEmitter::Prefetch::PLDSLCSTRM,
+    ARMEmitter::Prefetch::PSTL1KEEP, ARMEmitter::Prefetch::PSTL1STRM, ARMEmitter::Prefetch::PSTL2KEEP,  ARMEmitter::Prefetch::PSTL2STRM,
+    ARMEmitter::Prefetch::PSTL3KEEP, ARMEmitter::Prefetch::PSTL3STRM, ARMEmitter::Prefetch::PSTSLCKEEP, ARMEmitter::Prefetch::PSTSLCSTRM,
   };
 
   prfm(PrefetchType[LUT], MemSrc);

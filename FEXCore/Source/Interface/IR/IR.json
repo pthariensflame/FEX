@@ -749,10 +749,11 @@
         "HasSideEffects": true
       },
       "Prefetch i1:$ForStore, i1:$Stream, i8:$CacheLevel, GPR:$Addr, GPR:$Offset, MemOffsetType:$OffsetType, u8:$OffsetScale": {
-        "Desc": ["Does a cacheline prefetch operation"
+        "Desc": ["Does a cacheline prefetch operation",
+                 "Cache level 4 is interpreted as system-level cache (SLC)"
                 ],
         "Inline": ["", "Mem"],
-        "EmitValidation": ["CacheLevel > 0 && CacheLevel < 4"],
+        "EmitValidation": ["CacheLevel > 0 && CacheLevel <= 4"],
         "HasSideEffects": true,
         "DestSize": "OpSize::i64Bit"
       },

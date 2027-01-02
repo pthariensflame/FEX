@@ -609,6 +609,7 @@ void FetchHostFeatures(FEX::CPUFeatures& Features, FEXCore::HostFeatures& HostFe
   HostFeatures.SupportsBF16 = Features.Supports(CPUFeatures::Feature::BF16);
   HostFeatures.SupportsSVE2_1 = Features.Supports(CPUFeatures::Feature::SVE2_1);
   HostFeatures.SupportsSHA512 = Features.Supports(CPUFeatures::Feature::SHA512);
+  HostFeatures.SupportsPRFMSLC = Features.Supports(CPUFeatures::Feature::PRFMSLC);
 
 #ifdef VIXL_SIMULATOR
   // Hardcode enable SVE with 256-bit wide registers.

@@ -714,6 +714,7 @@ FEXCore::CPUID::FunctionResults CPUIDEmu::Function_07h(uint32_t Leaf) const {
   // Remove the SupportsProspective control from these when they have been validated against physical hardware behavior in the future.
   const uint32_t SupportsRAOInt = CTX->HostFeatures.SupportsProspective && CTX->HostFeatures.SupportsAtomics;
   const uint32_t SupportsBMI3 = CTX->HostFeatures.SupportsProspective;
+  const uint32_t SupportsMOVRS = CTX->HostFeatures.SupportsProspective && CTX->HostFeatures.SupportsPRFMSLC;
 
   if (Leaf == 0) {
 #ifndef _WIN32
@@ -737,8 +738,8 @@ FEXCore::CPUID::FunctionResults CPUIDEmu::Function_07h(uint32_t Leaf) const {
     const uint32_t X87DataPtrExcept = (CTX->Config.JITFeatures & FEXCore::Config::JITFeatures::ENABLEX87FIP) == 0;
 
     // Number of subfunctions
-    Res.eax = uint32_t(
-      SupportsAVXVNNI || SupportsAVXConvert || SupportsAVXIFMA || SupportsCMPCCXADD || SupportsSHA512 || SupportsRAOInt || SupportsBMI3);
+    Res.eax = uint32_t(SupportsAVXVNNI || SupportsAVXConvert || SupportsAVXIFMA || SupportsCMPCCXADD || SupportsSHA512 || SupportsRAOInt ||
+                       SupportsBMI3 || SupportsMOVRS);
 
     Res.ebx = (1 << 0) |                       // FS/GS support
               (0 << 1) |                       // TSC adjust MSR
@@ -870,7 +871,7 @@ FEXCore::CPUID::FunctionResults CPUIDEmu::Function_07h(uint32_t Leaf) const {
               (0U << 28) |               // Reserved
               (0U << 29) |               // Reserved
               (0U << 30) |               // INVD_DISABLE_POST_BIOS_DONE
-              (0U << 31);                // MOVRS
+              (SupportsMOVRS << 31);     // MOVRS
 
     // Bits 4-31 currently reserved.
     Res.ebx = (0U << 0) | // PPIN

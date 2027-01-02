@@ -4864,6 +4864,13 @@ void OpDispatchBuilder::MOVGPRNTOp(OpcodeArgs) {
   StoreResultGPR(Op, Src, OpSize::i8Bit, MemoryAccessType::STREAM);
 }
 
+void OpDispatchBuilder::MOVRSOp(OpcodeArgs, OpSize RawSize) {
+  const auto Size = RawSize == OpSize::i32Bit ? OpSizeFromDst(Op) : RawSize;
+  Ref SrcAddr = MakeSegmentAddress(Op, Op->Src[0]);
+  _Prefetch(false, false, 4, SrcAddr, Invalid(), MemOffsetType::SXTX, 1);
+  StoreResultGPR_WithOpSize(Op, Op->Dest, _LoadMemGPRAutoTSO(Size, SrcAddr), Size);
+}
+
 void OpDispatchBuilder::ALUOp(OpcodeArgs, FEXCore::IR::IROps ALUIROp, FEXCore::IR::IROps AtomicFetchOp, unsigned SrcIdx, bool DestRAX) {
   // On x86, the canonical way to zero a register is XOR with itself. Detect and
   // emit optimal arm64 assembly.
