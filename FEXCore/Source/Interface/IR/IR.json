@@ -756,6 +756,14 @@
         "HasSideEffects": true,
         "DestSize": "OpSize::i64Bit"
       },
+      "PrefetchInstructions i1:$Stream, i8:$CacheLevel, GPR:$Addr, GPR:$Offset, MemOffsetType:$OffsetType, u8:$OffsetScale": {
+        "Desc": ["Does a cacheline prefetch operation for instructions"
+                ],
+        "Inline": ["", "Mem"],
+        "EmitValidation": ["CacheLevel > 0 && CacheLevel < 4"],
+        "HasSideEffects": true,
+        "DestSize": "OpSize::i64Bit"
+      },
       "VStoreNonTemporal OpSize:#RegisterSize, FPR:$Value, GPR:$Addr, i8:$Offset": {
         "Desc": ["Does a non-temporal memory store of a vector.",
                  "Matches arm64 SVE stnt1b semantics.",

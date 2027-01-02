@@ -862,6 +862,7 @@ public:
   void RDPIDOp(OpcodeArgs);
 
   void Prefetch(OpcodeArgs, bool ForStore, bool Stream, uint8_t Level);
+  void PrefetchInstructions(OpcodeArgs, bool Stream, uint8_t Level);
 
   void PSADBW(OpcodeArgs);
 

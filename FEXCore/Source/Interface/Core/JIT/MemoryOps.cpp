@@ -2514,6 +2514,26 @@ DEF_OP(Prefetch) {
   prfm(PrefetchType[LUT], MemSrc);
 }
 
+DEF_OP(PrefetchInstructions) {
+  auto Op = IROp->C<IR::IROp_PrefetchInstructions>();
+  const auto MemReg = GetReg(Op->Addr);
+
+  // Access size is only ever handled as 8-byte. Even though it is accesssed as a cacheline.
+  const auto MemSrc = GenerateMemOperand(IR::OpSize::i64Bit, MemReg, Op->Offset, Op->OffsetType, Op->OffsetScale);
+
+  size_t LUT = (Op->Stream ? 1 : 0) | ((Op->CacheLevel - 1) << 1);
+
+  constexpr static std::array<ARMEmitter::Prefetch, 6> PrefetchType = {
+    ARMEmitter::Prefetch::PLIL1KEEP, ARMEmitter::Prefetch::PLIL1STRM,
+
+    ARMEmitter::Prefetch::PLIL2KEEP, ARMEmitter::Prefetch::PLIL2STRM,
+
+    ARMEmitter::Prefetch::PLIL3KEEP, ARMEmitter::Prefetch::PLIL3STRM,
+  };
+
+  prfm(PrefetchType[LUT], MemSrc);
+}
+
 DEF_OP(VStoreNonTemporal) {
   const auto Op = IROp->C<IR::IROp_VStoreNonTemporal>();
   const auto OpSize = IROp->Size;

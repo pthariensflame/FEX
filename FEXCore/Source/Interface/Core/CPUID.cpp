@@ -909,7 +909,7 @@ FEXCore::CPUID::FunctionResults CPUIDEmu::Function_07h(uint32_t Leaf) const {
               (0U << 11) |                // Reserved
               (0U << 12) |                // Reserved
               (0U << 13) |                // UTMR (User-timer events)
-              (0U << 14) |                // PREFETCHI
+              (1U << 14) |                // PREFETCHI
               (0U << 15) |                // USER_MSR
               (0U << 16) |                // Reserved
               (0U << 17) |                // UIRET_UIF

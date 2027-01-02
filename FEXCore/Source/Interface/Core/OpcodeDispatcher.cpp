@@ -5273,6 +5273,18 @@ void OpDispatchBuilder::Prefetch(OpcodeArgs, bool ForStore, bool Stream, uint8_t
   _Prefetch(ForStore, Stream, Level, DestMem, Invalid(), MemOffsetType::SXTX, 1);
 }
 
+void OpDispatchBuilder::PrefetchInstructions(OpcodeArgs, bool Stream, uint8_t Level) {
+  if (Op->Src[0].IsGPR()) {
+    // NOP instance.
+    return;
+  }
+
+  Ref DestMem = LoadSourceGPR(Op, Op->Src[0], Op->Flags, {.LoadData = false});
+  Ref CurrentBlock = GetCurrentBlock();
+  // TODO: this is fetching x86 instructions but wants to be fetching Arm instructions; how do we bridge that?
+  _PrefetchInstructions(Stream, Level, DestMem, Invalid(), MemOffsetType::SXTX, 1);
+}
+
 void OpDispatchBuilder::RDTSCPOp(OpcodeArgs) {
   // RDTSCP is slightly different than RDTSC
   // IA32_TSC_AUX is returned in RCX
